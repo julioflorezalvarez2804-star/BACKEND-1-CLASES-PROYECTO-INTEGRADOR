@@ -2,12 +2,23 @@ package co.edu.cesde.ga.models;
 
 public class Person {
 
+    private  long userId;
+    private String code;
+    private String documentNumber;
+    private String firstName;
+    private String lastName;
+    private boolean status;
+
     long userId;
     String code;
     String documentNumber;
     String firstName;
     String lastName;
     Boolean status;
+
+    public Person(){
+
+    }
 
     public Person(long userId, String code, String documentNumber, String firstName, String lastName, Boolean status) {
         this.userId = userId;
@@ -64,5 +75,17 @@ public class Person {
 
     public void setStatus(Boolean status) {
         this.status = status;
+    }
+
+
+    @Override
+    public  String toString(){
+        return
+                "userId=" + userId +
+                        ", code='" + code + '\'' +
+                        ", documentNumber='" + documentNumber + '\'' +
+                        ", firstName='" + firstName + '\'' +
+                        ", lastName='" + lastName + '\'' +
+                        ", status=" + status;
     }
 }
