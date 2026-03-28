@@ -3,7 +3,7 @@ package co.edu.cesde.ga.app;
 import co.edu.cesde.ga.models.Person;
 
 public class Main {
-    public static void main(String[]args){
+    public static void main(String[] args) {
         System.out.println("Hello world");
         Person person = new Person();
         Person person1 = new Person();
@@ -16,3 +16,5 @@ public class Main {
         person2.getFirstName();
         person3.setFirstName("Erica");
         person3.getFirstName();
+    }
+}

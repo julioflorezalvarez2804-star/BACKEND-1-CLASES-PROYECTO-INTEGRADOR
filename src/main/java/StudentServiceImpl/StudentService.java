@@ -1,109 +1,73 @@
-package co.edu.cesde.ga.service.impl;
+package service.impl;
 
+import co.edu.cesde.ga.Service.StudentService;
 import co.edu.cesde.ga.models.Student;
 import co.edu.cesde.ga.repository.StudentRepository;
-import co.edu.cesde.ga.service.StudentService;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class StudentRepositoryInMemory implements StudentRepository {
+public class StudentServiceImpl implements StudentService {
+    private final StudentRepository studentRepository;
 
-    private final List<Student> students;
-    private Long nextStudentId;
-
-    public StudentRepositoryInMemory() {
-        this.students = new ArrayList<>();
-        this.nextStudentId = 1L;
+    public StudentServiceImpl(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
     }
 
     @Override
     public Student create(Student student) {
-        if (isInvalidStudent(student) || studentRepository.existsByDocumentNumber(student.getDocumentNumber())) {
-            return null;
-        }
-
-        if (existsByDocumentNumber(student.getDocumentNumber())) {
+        if (isInvalidStudent(student)|| studentRepository.findByDocumentNumber(student.getDocumentNumber())){
             return null;
         }
         return studentRepository.create(student);
-
-        student.setStudentId(nextStudentId++);
-        students.add(student);
-        return student;
     }
 
     @Override
-    public List<Student> findAll() {
-        return new ArrayList<>(students);
+    public boolean delete(Long studentId) {
+        if (studentRepository.findById(studentId) != null) {
+            studentRepository.delete(studentId);
+            return true;
+        }
+        return false;
     }
-
     @Override
-    public Student findById(Long studentId) {
-        if (studentId == null) {
-            return null;
-        }
-
-        for (Student student : students) {
-            if (studentId.equals(student.getStudentId())) {
-                return student;
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public Student findByDocumentNumber(String documentNumber) {
-        if (documentNumber == null || documentNumber.isBlank()) {
-            return null;
-        }
-
-        for (Student student : students) {
-            if (documentNumber.equals(student.getDocumentNumber())) {
-                return student;
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public boolean update(Student updatedStudent) {
-        if (updatedStudent == null || updatedStudent.getStudentId() == null) {
-            return false;
-        }
-
-        for (Student student : students) {
-            if (!student.getStudentId().equals(updatedStudent.getStudentId())
-                    && student.getDocumentNumber().equals(updatedStudent.getDocumentNumber())) {
-                return false;
-            }
-        }
-
-        for (int i = 0; i < students.size(); i++) {
-            if (students.get(i).getStudentId().equals(updatedStudent.getStudentId())) {
-                students.set(i, updatedStudent);
-                return true;
-            }
+    public boolean update(Student studentUpdate) {
+        if (studentUpdate != null && studentRepository.findById(studentUpdate.getId()) != null) {
+            studentRepository.update(studentUpdate);
+            return true;
         }
         return false;
     }
 
     @Override
-    public boolean delete(Long studentId) {
-        Student student = findById(studentId);
-        if (student == null) {
-            return false;
-        }
-        return students.remove(student);
+    public Student findById(Long studentId) {
+        return studentRepository.findById(studentId);
     }
 
     @Override
     public boolean existsByDocumentNumber(String documentNumber) {
-        return findByDocumentNumber(documentNumber) != null;
+        return studentRepository.existsByDocumentNumber(documentNumber);
     }
 
     @Override
-    public int count() {
-        return students.size();
+    public List<Student> findAll() {
+        return List.of();
+    }
+    private boolean isInvalidStudent(Student student){
+        return student == null
+                ||!isNotBlank(student.getCode())
+                ||!isNotBlank(student.getDocumentNumber())
+                ||!isNotBlank(student.getFirstName())
+                ||!isNotBlank(student.getLastName())
+                ||!isNotBlank(student.getStatus())
+                ||!isNotBlank(student.getBirthDate());
+    }
+
+    private boolean isNotBlank(String values){
+        return values != null && !values.isBlank();
+    }
+
+    @Override
+    public boolean existsById(Long StudentId) {
+        return false;
     }
 }

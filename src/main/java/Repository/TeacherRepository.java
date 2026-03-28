@@ -1,23 +1,24 @@
-package co.edu.cesde.ga.app.repository;
+package repository;
 
-import co.edu.cesde.ga.app.models.Teacher;
+import co.edu.cesde.ga.models.Teacher;
 
 import java.util.List;
 
-public class TeacherRepositoryInMemory implements Teacher;
-
-public interface TeacherRepository {
-
+public interface teacherRepository {
     Teacher create(Teacher teacher);
 
-    boolean delete(long teacherId);
+    boolean delete(Long teacherId);
 
     boolean update(Teacher teacherUpdate);
 
-    Teacher findById(long teacherId);
+    Teacher findById(Long id);
 
     List<Teacher> findAll();
 
+    boolean existsByDocumentNumber(String documentNumber);
+
+    Teacher findByDocumentNumber(String documentNumber);
+}
     boolean existsByDocumentNumber(String documentNumber);
 
     Teacher findByDocumentNumber(String documentNumber);
